@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiAward, FiBookOpen, FiStar, FiCode } from 'react-icons/fi';
+import { FiAward, FiBookOpen, FiStar, FiCode, FiTerminal } from 'react-icons/fi';
 
 const Experience = () => {
   const experiences = [
@@ -16,10 +16,10 @@ const Experience = () => {
       desc: "Successfully completed certification in C Programming with strong understanding of problem solving, programming fundamentals, data types, loops, functions, arrays, pointers, and basic data structures."
     },
     {
-      icon: <FiBookOpen size={24} />,
-      title: "Student Projects Leader",
-      date: "2022 - 2024",
-      desc: "Led teams of students in developing full-stack applications with AI integrations. Managed version control, task delegation, and architecture design."
+      icon: <FiTerminal size={24} />,
+      title: "Python Programming Certification",
+      date: "2025",
+      desc: "Completed Python Programming certification with knowledge in Python fundamentals, OOP concepts, file handling, automation, libraries, and basic application development."
     }
   ];
 
