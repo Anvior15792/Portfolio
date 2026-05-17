@@ -19,6 +19,23 @@ function App() {
   });
 
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'dark';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('theme', theme);
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
 
   useEffect(() => {
     // Simulate loading screen
@@ -40,16 +57,16 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen text-slate-200 selection:bg-primary/30 selection:text-white">
+    <div className={`min-h-screen text-slate-200 selection:bg-primary/30 selection:text-white transition-colors duration-500 ${theme === 'dark' ? 'dark-theme' : 'light-theme'}`}>
       {/* Scroll Progress Bar */}
       <motion.div className="progress-bar" style={{ scaleX, zIndex: 100 }} />
 
       {/* Layer 1 & 2: Background & Overlay */}
-      <ParticleBackground />
+      <ParticleBackground theme={theme} />
 
       {/* Layer 3: Main Website Content */}
       <div className="relative z-10">
-        <Navbar />
+        <Navbar theme={theme} toggleTheme={toggleTheme} />
 
         <main className="relative">
           <Hero />

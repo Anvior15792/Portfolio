@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Stars, Float, Sphere, MeshDistortMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
-const MovingWaves = () => {
+const MovingWaves = ({ theme }) => {
   const meshRef = useRef();
   const { mouse } = useThree();
 
@@ -14,6 +14,18 @@ const MovingWaves = () => {
     uColorShallow: { value: new THREE.Color("#0c1a35") },
     uColorHighlight: { value: new THREE.Color("#22d3ee") }, // Bright Cyan
   }), []);
+
+  React.useEffect(() => {
+    if (theme === 'light') {
+      uniforms.uColorDeep.value.set("#ffffff");
+      uniforms.uColorShallow.value.set("#dbeafe");
+      uniforms.uColorHighlight.value.set("#3b82f6");
+    } else {
+      uniforms.uColorDeep.value.set("#050812");
+      uniforms.uColorShallow.value.set("#0c1a35");
+      uniforms.uColorHighlight.value.set("#22d3ee");
+    }
+  }, [theme, uniforms]);
 
   const vertexShader = `
     varying vec2 vUv;
@@ -84,11 +96,28 @@ const MovingWaves = () => {
   );
 };
 
-const ParticleBackground = React.memo(() => {
+const ParticleBackground = React.memo(({ theme }) => {
+  const isLight = theme === 'light';
+  const bgColor = isLight ? "#e6f0fa" : "#02040a";
+  const ambientIntensity = isLight ? 1.2 : 0.8;
+  const pointLightColor = isLight ? "#3b82f6" : "#22d3ee";
+  
+  // Orbs colors
+  const orb1Color = isLight ? "#3b82f6" : "#6366f1";
+  const orb2Color = isLight ? "#0891b2" : "#06b6d4";
+
+  const vignetteBg = isLight
+    ? 'radial-gradient(circle at 50% 50%, transparent 0%, rgba(230, 240, 250, 0.4) 100%)'
+    : 'radial-gradient(circle at 50% 50%, transparent 0%, rgba(2, 4, 10, 0.4) 100%)';
+    
+  const gradientStyle = isLight
+    ? 'linear-gradient(to bottom, rgba(230, 240, 250, 0.3) 0%, transparent 50%, rgba(230, 240, 250, 0.6) 100%)'
+    : 'linear-gradient(to bottom, rgba(2, 4, 10, 0.3) 0%, transparent 50%, rgba(2, 4, 10, 0.6) 100%)';
+
   return (
     <div 
-      className="fixed inset-0 bg-[#02040a] overflow-hidden pointer-events-none" 
-      style={{ zIndex: -1 }}
+      className="fixed inset-0 overflow-hidden pointer-events-none transition-colors duration-500" 
+      style={{ zIndex: -1, backgroundColor: bgColor }}
     >
       {/* REAL 3D Background Layer */}
       <Canvas 
@@ -97,26 +126,26 @@ const ParticleBackground = React.memo(() => {
         style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
       >
         <Suspense fallback={null}>
-          <color attach="background" args={["#02040a"]} />
-          <fog attach="fog" args={["#02040a", 5, 20]} />
+          <color attach="background" args={[bgColor]} />
+          <fog attach="fog" args={[bgColor, 5, 20]} />
           
-          <ambientLight intensity={0.8} />
-          <pointLight position={[10, 10, 10]} intensity={1.5} color="#22d3ee" />
+          <ambientLight intensity={ambientIntensity} />
+          <pointLight position={[10, 10, 10]} intensity={isLight ? 2 : 1.5} color={pointLightColor} />
           
-          <Stars radius={100} depth={50} count={3000} factor={4} saturation={0} fade speed={1} />
+          <Stars radius={100} depth={50} count={isLight ? 1000 : 3000} factor={4} saturation={0} fade speed={isLight ? 0.3 : 1} />
           
-          <MovingWaves />
+          <MovingWaves theme={theme} />
           
           {/* Floating Volumetric Orbs */}
           <Float speed={2} rotationIntensity={1} floatIntensity={1}>
             <Sphere args={[1.5, 64, 64]} position={[5, 2, -5]}>
               <MeshDistortMaterial
-                color="#6366f1"
+                color={orb1Color}
                 speed={3}
                 distort={0.4}
                 radius={1}
-                emissive="#6366f1"
-                emissiveIntensity={0.5}
+                emissive={orb1Color}
+                emissiveIntensity={isLight ? 0.2 : 0.5}
               />
             </Sphere>
           </Float>
@@ -124,12 +153,12 @@ const ParticleBackground = React.memo(() => {
           <Float speed={3} rotationIntensity={2} floatIntensity={2}>
             <Sphere args={[1.2, 64, 64]} position={[-6, 3, -8]}>
               <MeshDistortMaterial
-                color="#06b6d4"
+                color={orb2Color}
                 speed={4}
                 distort={0.6}
                 radius={1}
-                emissive="#06b6d4"
-                emissiveIntensity={0.5}
+                emissive={orb2Color}
+                emissiveIntensity={isLight ? 0.2 : 0.5}
               />
             </Sphere>
           </Float>
@@ -137,8 +166,8 @@ const ParticleBackground = React.memo(() => {
       </Canvas>
 
       {/* Layer 2: Readability & Vignette Overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_0%,rgba(2,4,10,0.4)_100%)]"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-[#02040a]/30 via-transparent to-[#02040a]/60"></div>
+      <div className="absolute inset-0 transition-all duration-500" style={{ background: vignetteBg }}></div>
+      <div className="absolute inset-0 transition-all duration-500" style={{ background: gradientStyle }}></div>
       
       {/* Cinematic Scanline Texture */}
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.04] mix-blend-overlay"></div>

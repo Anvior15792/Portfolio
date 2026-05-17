@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiMoon } from 'react-icons/fi';
+import { FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi';
 
-const Navbar = () => {
+const Navbar = ({ theme, toggleTheme }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -54,16 +54,56 @@ const Navbar = () => {
           </div>
           
           <motion.button 
+            onClick={toggleTheme}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="p-2 rounded-full hover:bg-white/10 transition-colors"
+            whileTap={{ scale: 0.9 }}
+            className="p-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Toggle Theme"
           >
-            <FiMoon className="w-5 h-5 text-slate-300 hover:text-primary transition-colors" />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={theme}
+                initial={{ y: -10, opacity: 0, rotate: -90 }}
+                animate={{ y: 0, opacity: 1, rotate: 0 }}
+                exit={{ y: 10, opacity: 0, rotate: 90 }}
+                transition={{ duration: 0.2 }}
+              >
+                {theme === 'dark' ? (
+                  <FiMoon className="w-5 h-5 text-slate-300 hover:text-primary transition-colors" />
+                ) : (
+                  <FiSun className="w-5 h-5 text-amber-500 hover:text-amber-600 transition-colors animate-[spin_8s_linear_infinite]" />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </motion.button>
         </div>
 
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center">
+        {/* Mobile Menu Button & Theme Toggle */}
+        <div className="md:hidden flex items-center space-x-4">
+          <motion.button 
+            onClick={toggleTheme}
+            whileTap={{ scale: 0.9 }}
+            className="p-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Toggle Theme"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={theme}
+                initial={{ y: -10, opacity: 0, rotate: -90 }}
+                animate={{ y: 0, opacity: 1, rotate: 0 }}
+                exit={{ y: 10, opacity: 0, rotate: 90 }}
+                transition={{ duration: 0.2 }}
+              >
+                {theme === 'dark' ? (
+                  <FiMoon className="w-5 h-5 text-slate-300 hover:text-primary transition-colors" />
+                ) : (
+                  <FiSun className="w-5 h-5 text-amber-500 hover:text-amber-600 transition-colors animate-[spin_8s_linear_infinite]" />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </motion.button>
+          
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="text-slate-200 hover:text-white focus:outline-none"
