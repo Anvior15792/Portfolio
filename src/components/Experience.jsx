@@ -5,9 +5,9 @@ const Experience = () => {
   const experiences = [
     {
       icon: <FiStar size={24} />,
-      title: "Hackathons",
-      date: "2023 - Present",
-      desc: "Participated in multiple national hackathons, building innovative AI solutions under strict time constraints. Awarded top 10 in recent AI for Good challenge."
+      title: "TEDx Speaker",
+      date: "2024",
+      desc: "Delivered an inspiring TEDx talk on the future of Artificial Intelligence, human-computer interaction, and adaptive education systems to a global audience."
     },
     {
       icon: <FiAward size={24} />,
