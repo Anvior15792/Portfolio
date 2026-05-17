@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FiAward, FiBookOpen, FiStar } from 'react-icons/fi';
+import { FiAward, FiBookOpen, FiStar, FiCode } from 'react-icons/fi';
 
 const Experience = () => {
   const experiences = [
@@ -10,10 +10,10 @@ const Experience = () => {
       desc: "Participated in the TEDx Event Management Team at S-VYASA University, supporting the organization and execution of university TEDx events through coordination, communication, and operational management."
     },
     {
-      icon: <FiAward size={24} />,
-      title: "AI/ML Certifications",
-      date: "2023",
-      desc: "Completed comprehensive courses on Deep Learning and Machine Learning from top educational platforms including Coursera and DeepLearning.AI."
+      icon: <FiCode size={24} />,
+      title: "C Programming Certification",
+      date: "2025",
+      desc: "Successfully completed certification in C Programming with strong understanding of problem solving, programming fundamentals, data types, loops, functions, arrays, pointers, and basic data structures."
     },
     {
       icon: <FiBookOpen size={24} />,
