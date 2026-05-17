@@ -5,11 +5,19 @@ const Projects = () => {
   const projects = [
     {
       title: "RasoiAI",
-      desc: "AI-powered educational platform that classifies question difficulty levels and generates intelligent answers using machine learning and NLP. Includes PDF/PPT summarization and adaptive learning support.",
+      desc: "AI-powered culinary assistant that suggests creative gourmet recipes using leftover ingredients. Features smart diet filtering, automated chef instructions, and a personalized digital kitchen companion.",
       tech: ["React", "FastAPI", "Python", "NLP", "Transformers"],
       img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop",
       github: "https://github.com/Anvior15792/RasoiAI",
       demo: "https://rasoi-ai-lovat.vercel.app"
+    },
+    {
+      title: "Vedix AI",
+      desc: "AI-powered educational platform that classifies question difficulty levels and generates intelligent answers using machine learning and NLP. Includes PDF/PPT summarization and adaptive learning support.",
+      tech: ["React", "FastAPI", "Python", "NLP", "Transformers"],
+      img: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop",
+      github: "https://github.com/yourusername/vedix",
+      demo: "https://your-project-link.com"
     }
   ];
 
