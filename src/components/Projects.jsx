@@ -17,7 +17,8 @@ const Projects = () => {
       tech: ["React", "FastAPI", "Python", "NLP", "Transformers"],
       img: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop",
       github: "https://github.com/yourusername/vedix",
-      demo: "https://your-project-link.com"
+      demo: "https://your-project-link.com",
+      inProgress: true
     }
   ];
 
@@ -82,7 +83,14 @@ const Projects = () => {
 
                 {/* Content */}
                 <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="text-xl font-bold mb-3">{project.title}</h3>
+                  <div className="flex items-center gap-3 mb-3">
+                    <h3 className="text-xl font-bold">{project.title}</h3>
+                    {project.inProgress && (
+                      <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 animate-pulse">
+                        In Progress
+                      </span>
+                    )}
+                  </div>
                   <p className="text-slate-400 text-sm mb-6 flex-grow">{project.desc}</p>
                   
                   <div className="flex flex-wrap gap-2 mt-auto">
@@ -104,15 +112,25 @@ const Projects = () => {
                       <FiGithub size={16} />
                       GitHub
                     </a>
-                    <a
-                      href={project.demo}
-                      target={project.demo !== '#' ? "_blank" : undefined}
-                      rel={project.demo !== '#' ? "noopener noreferrer" : undefined}
-                      className="flex-1 py-2.5 px-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white hover:from-primary/90 hover:to-secondary/90 flex items-center justify-center gap-2 text-sm font-semibold transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 shadow-lg hover:shadow-secondary/20"
-                    >
-                      <FiExternalLink size={16} />
-                      Live Demo
-                    </a>
+                    {project.inProgress ? (
+                      <div
+                        className="flex-1 py-2.5 px-4 rounded-full border border-white/10 text-slate-500 bg-white/2 flex items-center justify-center gap-2 text-sm font-semibold cursor-not-allowed select-none"
+                        title="Website is currently in progress"
+                      >
+                        <FiExternalLink size={16} />
+                        In Progress
+                      </div>
+                    ) : (
+                      <a
+                        href={project.demo}
+                        target={project.demo !== '#' ? "_blank" : undefined}
+                        rel={project.demo !== '#' ? "noopener noreferrer" : undefined}
+                        className="flex-1 py-2.5 px-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white hover:from-primary/90 hover:to-secondary/90 flex items-center justify-center gap-2 text-sm font-semibold transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 shadow-lg hover:shadow-secondary/20"
+                      >
+                        <FiExternalLink size={16} />
+                        Live Demo
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.div>
